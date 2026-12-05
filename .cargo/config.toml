@@ -1,0 +1,6 @@
+[env]
+# SurrealDB 4's embedded engine needs more stack than a test thread's default
+# 2 MiB in debug builds: `basic_roundtrip` overflowed it with surrealdb 4.0.2
+# (3 MiB was enough; release builds pass without this). 8 MiB leaves headroom.
+# This applies only to this crate's own tests and examples, not to its users.
+RUST_MIN_STACK = "8388608"
