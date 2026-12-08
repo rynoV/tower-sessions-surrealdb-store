@@ -22,6 +22,8 @@ See `examples/counter.rs`.
 
 ## SurrealDB V3
 
+Version 4 of SurrealDB is supported since `tower-sessions-surrealdb-store` 0.11.
+
 Version 3 of SurrealDB is supported since `tower-sessions-surrealdb-store` 0.8.
 
 `SurrealSessionStore::new` now accepts either an owned `Surreal<DB>` client or an
