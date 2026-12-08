@@ -1,3 +1,6 @@
+# Note this is a sensitive workflow, and tag protection rules are set up on the
+# repo to prevent it getting triggered when it shouldn't, and the release
+# environment has additional protection rules
 name: Publish
 
 on:
@@ -10,6 +13,7 @@ jobs:
     uses: ./.github/workflows/test.yml
 
   publish:
+    environment: release
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -30,4 +34,6 @@ jobs:
           prerelease: false
 
       - name: Publish to crates.io
-        run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish
